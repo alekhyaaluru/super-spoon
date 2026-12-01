@@ -1174,7 +1174,7 @@
         } else if (unlockable) {
           stateClasses = "bg-gradient-to-br from-pine-900 via-pine-800 to-burgundy-900 border-gold-400 text-cream-50 hover:-translate-y-1 shadow-festive animate-pulse-gold";
           statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-400 text-pine-950">Tap to Open</span>`;
-          iconDisplay = `<div class="text-3xl sm:text-4xl animate-float-slow">${entry.icon}</div>`;
+          iconDisplay = `<div class="text-3xl sm:text-4xl animate-float-slow">🎁</div>`;
         } else {
           stateClasses = "bg-cream-100/80 border-pine-900/15 text-pine-900/65 hover:border-pine-900/25 cursor-not-allowed";
           statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-200 text-stone-700">🔒 ${entry.displayDate.replace(", 2026", "")}</span>`;
@@ -1202,7 +1202,7 @@
 
           <div class="w-full pt-2 border-t ${locked ? "border-pine-900/10" : isOpened ? "border-pine-900/10" : "border-cream-50/15"}">
             <div class="text-xs sm:text-sm font-semibold line-clamp-1 ${locked ? "text-pine-900/60" : ""}">
-              ${locked ? "Locked Until " + entry.displayDate.replace(", 2026", "") : entry.title}
+              ${isOpened ? entry.title : locked ? "Locked Until " + entry.displayDate.replace(", 2026", "") : "Tap to Reveal Surprise"}
             </div>
           </div>
         `;
