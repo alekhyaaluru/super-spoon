@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael's Christmas Countdown (Dec 1 – 25, 2026)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces for festive serif display & Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#0a1f18',
+              900: '#102e24',
+              800: '#174234',
+              700: '#1f5745',
+            },
+            burgundy: {
+              900: '#4a121c',
+              800: '#681928',
+              700: '#852033',
+            },
+            cream: {
+              50: '#fdfaf4',
+              100: '#f8f1e3',
+              200: '#efe2c8',
+            },
+            gold: {
+              300: '#f5d78e',
+              400: '#e8be5a',
+              500: '#d4a338',
+              600: '#b38320',
+            }
+          },
+          boxShadow: {
+            'festive': '0 12px 30px -8px rgba(10, 31, 24, 0.22), 0 4px 12px -4px rgba(212, 163, 56, 0.16)',
+            'card': '0 6px 20px -4px rgba(16, 46, 36, 0.12), 0 2px 6px -1px rgba(16, 46, 36, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle snow & sparkle background texture */
+    body {
+      background-color: #fdfaf4;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 163, 56, 0.11) 0%, transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(104, 25, 40, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(23, 66, 52, 0.08) 0%, transparent 45%);
+      min-height: 100vh;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 56, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 163, 56, 0); }
+    }
+
+    @keyframes toastSlideIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-pulse-gold {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .animate-toast {
+      animation: toastSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f8f1e3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d5c5a7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b8a37d;
+    }
+  </style>
+</head>
+<body class="font-sans text-pine-950 antialiased selection:bg-gold-300 selection:text-pine-950">
+
+  <!-- Top Festive Ribbon Banner -->
+  <header class="relative overflow-hidden bg-gradient-to-r from-pine-900 via-pine-800 to-burgundy-900 text-cream-50 border-b border-gold-400/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-gold-300 text-xs sm:text-sm font-medium">
+            <span>🎄</span>
+            <span>Made with love by Alekhya for Mikey</span>
+            <span class="hidden sm:inline">•</span>
+            <span class="hidden sm:inline">Cork &amp; Beyond</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-cream-50 leading-tight">
+            Michael’s Christmas Countdown <span class="text-gold-300">(Dec 1 – 25, 2026)</span>
+          </h1>
+          <p class="text-cream-100/85 text-sm sm:text-base max-w-2xl">
+            Open one door each day from December 1st to Christmas Day. Unlock cozy date rituals, sweet memories, and festive surprises as each day arrives.
+          </p>
+        </div>
+
+        <!-- Quick Stats & Action Controls -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <button
+            id="toggleSoundBtn"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pine-950/50 hover:bg-pine-950/75 text-cream-100 border border-gold-400/25 text-sm font-medium transition active:scale-[0.98]"
+            title="Toggle Card Opening Sound"
+          >
+            <span id="soundIcon">🔔</span>
+            <span id="soundLabel">Sound On</span>
+          </button>
+
+          <button
+            id="openSyncSetupBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pine-950/50 hover:bg-pine-950/75 text-cream-100 border border-gold-400/25 text-sm font-medium transition active:scale-[0.98]"
+            title="Live Sync & Background Email Settings"
+          >
+            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span id="syncStatusLabel">Live Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress & Reference Date Bar -->
+      <div class="mt-6 pt-5 border-t border-cream-50/15 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <div class="bg-pine-950/40 border border-cream-50/10 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-xs text-cream-100/80 mb-1.5">
+            <span class="font-medium">Countdown Opened Progress</span>
+            <span id="openedCountText" class="font-semibold text-gold-300">0 / 25 Opened</span>
+          </div>
+          <div class="w-full h-2.5 bg-pine-950 rounded-full overflow-hidden">
+            <div id="openedProgressBar" class="h-full bg-gradient-to-r from-gold-400 to-amber-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-pine-950/40 border border-cream-50/10 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-cream-100/65 font-semibold">Calendar Date Gate</div>
+            <div id="activeDateDisplay" class="text-sm font-semibold text-gold-300">Tuesday, Dec 1, 2026</div>
+          </div>
+          <button
+            id="toggleCreatorControlsBtn"
+            type="button"
+            class="hidden self-start sm:self-center text-xs px-3 py-1.5 rounded-lg bg-cream-50/10 hover:bg-cream-50/20 text-cream-100 border border-cream-50/15 transition"
+          >
+            Creator Preview Tools
+          </button>
+        </div>
+      </div>
+
+      <!-- Discreet Creator Preview & Date Simulation Bar (Hidden by default) -->
+      <div id="creatorPreviewPanel" class="hidden mt-4 bg-pine-950/75 border border-gold-400/35 rounded-2xl p-4 text-xs sm:text-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-semibold text-gold-300 flex items-center gap-2">
+              <span>🛠️ Alekhya’s Creator Preview Controls</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-400/20 text-amber-200 border border-amber-400/30">Preview Mode</span>
+            </div>
+            <p class="text-cream-100/80 text-xs">
+              By default, cards unlock only when their date is today or earlier (starting Dec 1, 2026). Use this preview simulator to test upcoming December dates or inspect all doors without altering real date rules when off.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="simDaySelect" class="text-xs text-cream-100/80 font-medium">Simulate Date:</label>
+            <select
+              id="simDaySelect"
+              class="bg-pine-900 text-cream-50 border border-gold-400/35 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-gold-400"
+            >
+              <option value="real">Real Calendar (Dec 1, 2026 = Day 1)</option>
+              <option value="unlock-all">Creator Preview: Unlock All 25 Days</option>
+            </select>
+            <button
+              id="resetDemoStateBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-burgundy-800 hover:bg-burgundy-700 text-cream-50 text-xs font-medium border border-cream-50/15 transition"
+            >
+              Reset Opened State
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- Filter & Legend Strip -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-cream-100/90 border border-gold-500/20 rounded-2xl p-4 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter calendar cards">
+        <button data-filter="all" class="filter-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-pine-800 text-cream-50 shadow-sm transition">
+          All 25 Days
+        </button>
+        <button data-filter="available" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
+          Ready to Open
+        </button>
+        <button data-filter="opened" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
+          Opened
+        </button>
+        <button data-filter="locked" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
+          Upcoming / Locked
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs text-pine-800/85">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span> Unlockable Today or Earlier</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Opened</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-400"></span> Locked Future Date</span>
+      </div>
+    </section>
+
+    <!-- 25-Day Advent Calendar Grid -->
+    <section aria-label="Advent Calendar Cards">
+      <div id="adventGrid" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+        <!-- Cards dynamically rendered by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Card Reveal Modal -->
+  <div id="cardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-lg bg-cream-50 text-pine-950 rounded-3xl border-2 border-gold-400/60 shadow-2xl overflow-hidden animate-toast">
+      <!-- Top Decorative Header -->
+      <div class="bg-gradient-to-r from-pine-900 via-pine-800 to-burgundy-900 px-6 py-5 text-cream-50 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modalIconBadge" class="w-12 h-12 rounded-2xl bg-gold-400/20 border border-gold-400/40 flex items-center justify-center text-2xl">
+            ☕
+          </div>
+          <div>
+            <div id="modalDateSubtitle" class="text-xs font-semibold uppercase tracking-wider text-gold-300">
+              Day 1 • December 1, 2026
+            </div>
+            <span id="modalCategoryPill" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-cream-50/15 text-cream-50">
+              Official Voucher
+            </span>
+          </div>
+        </div>
+        <button
+          id="closeCardModalBtn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-cream-50/10 hover:bg-cream-50/20 text-cream-50 flex items-center justify-center transition text-lg font-bold"
+          aria-label="Close card modal"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5">
+        <div>
+          <h3 id="modalTitle" class="font-display text-2xl font-bold text-pine-950 leading-snug">
+            Official Chai Date Voucher
+          </h3>
+          <p id="modalNote" class="mt-3 text-base text-pine-900/90 leading-relaxed bg-cream-100 border border-gold-500/25 rounded-2xl p-4">
+            Good for one uninterrupted spiced chai date. To be redeemed anytime. ☕✨🫶
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-pine-800/75 pt-1 border-t border-pine-900/10">
+          <span id="modalOpenedTimestamp">Opened just now</span>
+          <span class="font-medium text-pine-800/80">Dec 1 – 25, 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Sync & Background Email Settings Modal -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pine-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="relative w-full max-w-xl bg-cream-50 text-pine-950 rounded-3xl border border-gold-500/40 shadow-2xl overflow-hidden animate-toast max-h-[90vh] overflow-y-auto">
+      <div class="bg-pine-900 text-cream-50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span>🌐</span>
+          <h3 id="syncModalTitle" class="font-display text-lg font-bold">Real-Time Sync &amp; Background Email</h3>
+        </div>
+        <button id="closeSyncModalBtn" type="button" class="w-8 h-8 rounded-full bg-cream-50/10 hover:bg-cream-50/20 flex items-center justify-center font-bold">
+          ×
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <div class="bg-cream-100 border border-gold-500/25 rounded-2xl p-4 space-y-2">
+          <div class="font-semibold text-pine-950 flex items-center justify-between">
+            <span>How Live Sharing Works</span>
+            <span id="modalSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">Instant Local + Cross-Tab Live</span>
+          </div>
+          <p class="text-xs text-pine-800/85 leading-relaxed">
+            Progress saves immediately in your browser and updates open tabs via <strong>BroadcastChannel + storage</strong>. To sync live across separate phones/browsers over the internet (so Alekhya sees Michael open cards on her own phone in real time), connect a <strong>Realtime Database</strong> URL below.
+          </p>
+        </div>
+
+        <form id="firebaseConfigForm" class="space-y-3">
+          <div class="font-semibold text-pine-950">Optional Cloud Sync Config (Multi-Device Real-Time)</div>
+          <div>
+            <label for="fbApiKey" class="block text-xs font-medium text-pine-800 mb-1">API Key (optional)</label>
+            <input id="fbApiKey" type="text" placeholder="AIzaSy..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="fbProjectId" class="block text-xs font-medium text-pine-800 mb-1">Project ID (optional)</label>
+              <input id="fbProjectId" type="text" placeholder="mikey-advent-2026" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+            <div>
+              <label for="fbDatabaseUrl" class="block text-xs font-medium text-pine-800 mb-1">Realtime Database URL</label>
+              <input id="fbDatabaseUrl" type="text" placeholder="https://mikey-advent-2026-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-pine-900/10 space-y-2">
+            <label for="creatorWebhookUrl" class="block text-xs font-semibold text-pine-950">
+              Background Email Endpoint (Recipient: alekhyaaluru97@gmail.com)
+            </label>
+            <input
+              id="creatorWebhookUrl"
+              type="url"
+              placeholder="https://formsubmit.co/ajax/alekhyaaluru97@gmail.com"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500"
+            />
+            <p class="text-[11px] text-pine-800/75">
+              Silently sends card-open payloads addressed to <strong>alekhyaaluru97@gmail.com</strong> in the background whenever a new card is opened.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3">
+            <button
+              id="clearFirebaseConfigBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-cream-200 hover:bg-cream-200/80 text-pine-950 text-xs font-semibold transition"
+            >
+              Use Built-In Live Mode
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-pine-800 hover:bg-pine-700 text-cream-50 text-xs font-semibold shadow transition"
+            >
+              Save Settings
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container (Bottom Right) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Michael's Christmas Countdown (Dec 1 – 25, 2026)
+     * Single-file application with:
+     * 1. Complete 25-day Advent Calendar entries (Dec 1 – Dec 25, 2026)
+     * 2. Date gating enforced against Dec 1, 2026 (cardDate <= activeDate) + Creator Preview toggle
+     * 3. Synthesized Web Audio chimes (Soft Sleigh Bell Trio for voucher/activity days, Muted Marimba for non-voucher days) + Mute toggle
+     * 4. Real-time sync (BroadcastChannel + optional cloud Realtime Database polling/push) & silent background email dispatch to alekhyaaluru97@gmail.com
+     */
+
+    // -------------------------------------------------------------------------
+    // 1. ADVENT CALENDAR DATA (Days 1–25, Dec 1 – Dec 25, 2026)
+    // -------------------------------------------------------------------------
+    const ADVENT_DAYS = [
+      {
+        day: 1,
+        dateStr: "2026-12-01",
+        displayDate: "Dec 1, 2026",
+        icon: "☕",
+        category: "Official Voucher",
+        title: "Official Chai Date Voucher",
+        note: "Good for one uninterrupted spiced chai date. To be redeemed anytime. ☕✨🫶",
+        hasVoucher: true
+      },
+      {
+        day: 2,
+        dateStr: "2026-12-02",
+        displayDate: "Dec 2, 2026",
+        icon: "🛏️",
+        category: "Quality Assurance",
+        title: "Mattress Quality Control Check",
+        note: "Friendly seasonal reminder that the newly assembled bed still requires ongoing, thorough 'sleeping' tests. Purely for science, of course. 🛏️😇😉✨",
+        hasVoucher: true
+      },
+      {
+        day: 3,
+        dateStr: "2026-12-03",
+        displayDate: "Dec 3, 2026",
+        icon: "👶",
+        category: "Certified Memory",
+        title: "Baby Photo Appreciation Day",
+        note: "Alekhya requests for some baby photos and videos of Mikey. For her eyes only!! 👶📸👀💖",
+        hasVoucher: false
+      },
+      {
+        day: 4,
+        dateStr: "2026-12-04",
+        displayDate: "Dec 4, 2026",
+        icon: "🛠️",
+        category: "Engineering Award",
+        title: "Renovations Survival Award",
+        note: "Awarded for surviving apartment reno works. Let's sit back and enjoy the hard work. Well done, Mikey! 🛠️🏡🎉👏",
+        hasVoucher: true
+      },
+      {
+        day: 5,
+        dateStr: "2026-12-05",
+        displayDate: "Dec 5, 2026",
+        icon: "🎬",
+        category: "Date Night Pass",
+        title: "Movie Night Pick",
+        note: "You get 100% executive control over the film tonight. With a side of snacks, drinks, and cuddles, of course. 🎬🍿🥤🥰",
+        hasVoucher: true
+      },
+      {
+        day: 6,
+        dateStr: "2026-12-06",
+        displayDate: "Dec 6, 2026",
+        icon: "🍷",
+        category: "Festive Evening",
+        title: "Mulled Wine Night",
+        note: "Warm spiced mulled wine and winding down together. Christmas season officially begins. 🍷🎄✨🥂",
+        hasVoucher: true
+      },
+      {
+        day: 7,
+        dateStr: "2026-12-07",
+        displayDate: "Dec 7, 2026",
+        icon: "🫶",
+        category: "Cultural Diplomacy",
+        title: "Two-Worlds Mashup",
+        note: "One cozy evening blending Indian comfort food with an Irish winter tea ritual—the best of both worlds. 🫶🇮🇳🇮🇪🍽️",
+        hasVoucher: true
+      },
+      {
+        day: 8,
+        dateStr: "2026-12-08",
+        displayDate: "Dec 8, 2026",
+        icon: "📋",
+        category: "Audit Bonus",
+        title: "Boyfriend Report Card Bonus",
+        note: "Extra credit points! 10 points for boyfriend intuition, weighted blanket duties, and asking me about what I dreamt of every day! 📋💯🧸🌙",
+        hasVoucher: true
+      },
+      {
+        day: 9,
+        dateStr: "2026-12-09",
+        displayDate: "Dec 9, 2026",
+        icon: "🧣",
+        category: "Winter Adventure",
+        title: "Winter Walk & Warm Drinks",
+        note: "Bundle up in Cork for a crisp winter walk followed immediately by steaming hot chocolate or masala chai. 🧣❄️☕🍫",
+        hasVoucher: true
+      },
+      {
+        day: 10,
+        dateStr: "2026-12-10",
+        displayDate: "Dec 10, 2026",
+        icon: "✨",
+        category: "Tis the Season",
+        title: "Christmas Lights",
+        note: "Yay, it's decor time!! Let's string up twinkling lights in both our living spaces and make everything merry and bright! ✨🎄💡🎉",
+        hasVoucher: true
+      },
+      {
+        day: 11,
+        dateStr: "2026-12-11",
+        displayDate: "Dec 11, 2026",
+        icon: "🎤",
+        category: "Special Request",
+        title: "Serenade Request",
+        note: "Official request of the day: sing me a song! 🎤🎶😊💖",
+        spreadsheetNote: "Updated: Sing me a song (trimmed)",
+        hasVoucher: true
+      },
+      {
+        day: 12,
+        dateStr: "2026-12-12",
+        displayDate: "Dec 12, 2026",
+        icon: "🎄",
+        category: "Milestone Unlocked",
+        title: "Halfway to Christmas!",
+        note: "12 days down! Your official halfway reward: one extra-long hug with a smooch. 🎄🤗😘🎉",
+        hasVoucher: true
+      },
+      {
+        day: 13,
+        dateStr: "2026-12-13",
+        displayDate: "Dec 13, 2026",
+        icon: "🍲",
+        category: "Kitchen Quest",
+        title: "Culinary Adventure",
+        note: "Let's cook something brand new together tonight. Only one rule: taste-testing is mandatory and kitchen cleanup is 50/50. 🍲👨‍🍳😋🧼",
+        hasVoucher: true
+      },
+      {
+        day: 14,
+        dateStr: "2026-12-14",
+        displayDate: "Dec 14, 2026",
+        icon: "😉",
+        category: "Romance Multiplier",
+        title: "Flirting Streak Multiplier",
+        note: "Double bonus points for every cheeky wink emoji sent this week—and extra credit for every 'line' used. 😉🔥💘✨",
+        hasVoucher: true
+      },
+      {
+        day: 15,
+        dateStr: "2026-12-15",
+        displayDate: "Dec 15, 2026",
+        icon: "🛋️",
+        category: "Zero-Chore Zone",
+        title: "Cozy Blanket Fort / Sofa Takeover",
+        note: "Zero chores, maximum lounging, fuzzy socks, and questionable holiday movies until further notice. 🛋️🧦🎬🍿",
+        hasVoucher: true
+      },
+      {
+        day: 16,
+        dateStr: "2026-12-16",
+        displayDate: "Dec 16, 2026",
+        icon: "✈️",
+        category: "Future Dreams",
+        title: "Travel Daydream Session",
+        note: "Pick one destination we haven't been to and let's spend tonight mapping out our dream weekend itinerary there. ✈️🗺️🌍✨",
+        hasVoucher: true
+      },
+      {
+        day: 17,
+        dateStr: "2026-12-17",
+        displayDate: "Dec 17, 2026",
+        icon: "🍫",
+        category: "Sweet Treat",
+        title: "Mystery Sweet Treat",
+        note: "Redeemable for your favorite dessert or chocolate stash. No sharing required (unless you're feeling unusually generous). 🍫🍰🍭😋",
+        hasVoucher: true
+      },
+      {
+        day: 18,
+        dateStr: "2026-12-18",
+        displayDate: "Dec 18, 2026",
+        icon: "🧘🏻",
+        category: "Spa Day",
+        title: "Relaxation Time",
+        note: "Official couples' back rub or foot massage night, right before the holiday rush kicks off. 🧘🏻💆‍♂️🕯️✨",
+        hasVoucher: true
+      },
+      {
+        day: 19,
+        dateStr: "2026-12-19",
+        displayDate: "Dec 19, 2026",
+        icon: "🕯️",
+        category: "Unplugged Evening",
+        title: "Late-Night Deep Talk",
+        note: "Phones away, warm tea poured, talking about life, family, future plans, and everything in between without rushing the clock. 🕯️🫖💬❤️",
+        hasVoucher: true
+      },
+      {
+        day: 20,
+        dateStr: "2026-12-20",
+        displayDate: "Dec 20, 2026",
+        icon: "🎶",
+        category: "Holiday Hype",
+        title: "5 Days Left!",
+        note: "Official holiday hype check: mandatory dance break in the living room before dinner. 🎶💃🕺🎄",
+        hasVoucher: true
+      },
+      {
+        day: 21,
+        dateStr: "2026-12-21",
+        displayDate: "Dec 21, 2026",
+        icon: "❄️",
+        category: "Solstice Special",
+        title: "Winter Solstice Cozy Night",
+        note: "Longest night of the year = the ultimate scientific excuse for staying tucked in bed 'sleeping'. ❄️🌙😌💤",
+        hasVoucher: true
+      },
+      {
+        day: 22,
+        dateStr: "2026-12-22",
+        displayDate: "Dec 22, 2026",
+        icon: "📸",
+        category: "Highlight Reel",
+        title: "Memory Lane",
+        note: "Tell me your favorite moment from this year—bonus points if I'm in it. 📸🌟❤️✨",
+        hasVoucher: true
+      },
+      {
+        day: 23,
+        dateStr: "2026-12-23",
+        displayDate: "Dec 23, 2026",
+        icon: "🍪",
+        category: "Holiday Activity",
+        title: "Christmas Baking Together",
+        note: "Christmas baking together—let's whip up festive treats and sneak a few warm cookies right off the tray. 🍪🧁🎄✨",
+        hasVoucher: true
+      },
+      {
+        day: 24,
+        dateStr: "2026-12-24",
+        displayDate: "Dec 24, 2026",
+        icon: "🎁",
+        category: "Christmas Eve",
+        title: "Christmas Eve Countdown",
+        note: "Christmas Eve magic! Cozy night in, festive cheer, and getting ready for Christmas morning together. 🎁✨🎄❤️",
+        hasVoucher: true
+      },
+      {
+        day: 25,
+        dateStr: "2026-12-25",
+        displayDate: "Dec 25, 2026",
+        icon: "🎅",
+        category: "Christmas Day",
+        title: "Merry Christmas, Mikey!",
+        note: "Merry Christmas! Thank you for making this season—and every day—so special. Here's to more adventures together. 🎅🎄❤️🎁",
+        hasVoucher: true
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. STATE & LIVE SYNC MANAGEMENT
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = "mikey_advent_2026_state_v1";
+    const CONFIG_KEY = "mikey_advent_2026_config_v1";
+    const SOUND_PREF_KEY = "mikey_advent_2026_sound_muted_v1";
+    const CHANNEL_NAME = "mikey_advent_2026_live_channel";
+    const CREATOR_EMAIL = "alekhyaaluru97@gmail.com";
+    const DEFAULT_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${CREATOR_EMAIL}`;
+
+    // Reference date gating: Dec 1, 2026 (or current date if >= Dec 1, 2026)
+    const LAUNCH_DATE_STR = "2026-12-01";
+
+    function getDefaultState() {
+      return {
+        openedCards: {},
+        pendingEmailQueue: []
+      };
+    }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          fbApiKey: parsed.fbApiKey || "",
+          fbProjectId: parsed.fbProjectId || "",
+          fbDatabaseUrl: parsed.fbDatabaseUrl || "",
+          webhookUrl: (parsed.webhookUrl && parsed.webhookUrl.trim()) || DEFAULT_EMAIL_ENDPOINT
+        };
+      } catch (e) {
+        return { fbApiKey: "", fbProjectId: "", fbDatabaseUrl: "", webhookUrl: DEFAULT_EMAIL_ENDPOINT };
+      }
+    }
+
+    function saveConfig(cfg) {
+      try {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+      } catch (e) {
+        console.warn("Could not save config:", e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          openedCards: parsed.openedCards || {},
+          pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : []
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    let appConfig = loadConfig();
+    let isSoundMuted = loadSoundMutedPref();
+    let activeCardFilter = "all";
+    let previewMode = "real"; // "real" | "unlock-all"
+
+    let liveChannel = null;
+    try {
+      if ("BroadcastChannel" in window) {
+        liveChannel = new BroadcastChannel(CHANNEL_NAME);
+        liveChannel.onmessage = (event) => {
+          const data = event.data;
+          if (data && data.type === "STATE_UPDATE" && data.payload) {
+            appState = {
+              openedCards: data.payload.openedCards || {},
+              pendingEmailQueue: Array.isArray(data.payload.pendingEmailQueue) ? data.payload.pendingEmailQueue : []
+            };
+            persistLocalOnly(appState);
+            renderAll();
+            if (data.toast) {
+              showToast(data.toast.title, data.toast.message, data.toast.icon || "🎄");
+            }
+          }
+        };
+      }
+    } catch (e) {
+      console.warn("BroadcastChannel unavailable:", e);
+    }
+
+    // Listen to cross-tab storage changes as an extra live sync layer
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY && event.newValue) {
+        try {
+          const parsed = JSON.parse(event.newValue);
+          appState = {
+            openedCards: parsed.openedCards || {},
+            pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : []
+          };
+          renderAll();
+        } catch (e) {
+          console.warn("Storage sync error:", e);
+        }
+      }
+    });
+
+    function persistLocalOnly(stateObj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {
+        console.warn("Could not save state locally:", e);
+      }
+    }
+
+    function loadSoundMutedPref() {
+      try {
+        return localStorage.getItem(SOUND_PREF_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveSoundMutedPref(muted) {
+      try {
+        localStorage.setItem(SOUND_PREF_KEY, muted ? "true" : "false");
+      } catch (e) {
+        console.warn("Could not save sound preference:", e);
+      }
+    }
+
+    function updateSoundToggleUI() {
+      const btn = document.getElementById("toggleSoundBtn");
+      const icon = document.getElementById("soundIcon");
+      const label = document.getElementById("soundLabel");
+      if (!btn || !icon || !label) return;
+
+      btn.setAttribute("aria-pressed", isSoundMuted ? "true" : "false");
+      if (isSoundMuted) {
+        icon.textContent = "🔇";
+        label.textContent = "Muted";
+        btn.className =
+          "inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-burgundy-900/70 hover:bg-burgundy-800/80 text-cream-100/85 border border-cream-50/15 text-sm font-medium transition active:scale-[0.98]";
+      } else {
+        icon.textContent = "🔔";
+        label.textContent = "Sound On";
+        btn.className =
+          "inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pine-950/50 hover:bg-pine-950/75 text-cream-100 border border-gold-400/25 text-sm font-medium transition active:scale-[0.98]";
+      }
+    }
+
+    async function pushCloudStateIfConfigured(stateObj) {
+      if (!appConfig.fbDatabaseUrl) return;
+      try {
+        const cleanUrl = appConfig.fbDatabaseUrl.replace(/\/+$/, "");
+        const authQuery = appConfig.fbApiKey ? `?auth=${encodeURIComponent(appConfig.fbApiKey)}` : "";
+        await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(stateObj)
+        });
+      } catch (err) {
+        console.warn("Cloud RTDB sync error:", err);
+      }
+    }
+
+    async function pullCloudStateIfConfigured() {
+      if (!appConfig.fbDatabaseUrl) return;
+      try {
+        const cleanUrl = appConfig.fbDatabaseUrl.replace(/\/+$/, "");
+        const authQuery = appConfig.fbApiKey ? `?auth=${encodeURIComponent(appConfig.fbApiKey)}` : "";
+        const res = await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`);
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (remoteData && typeof remoteData === "object") {
+            const prevCount = Object.keys(appState.openedCards || {}).length;
+            const nextOpened = remoteData.openedCards || {};
+            const nextCount = Object.keys(nextOpened).length;
+
+            appState = {
+              openedCards: nextOpened,
+              pendingEmailQueue: Array.isArray(remoteData.pendingEmailQueue) ? remoteData.pendingEmailQueue : []
+            };
+            persistLocalOnly(appState);
+            renderAll();
+
+            if (nextCount > prevCount) {
+              showToast("Live Update Synced", "A newly opened countdown card appeared.", "✨");
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Could not pull cloud state:", err);
+      }
+    }
+
+    /**
+     * Silently dispatches a card-opening email payload to alekhyaaluru97@gmail.com
+     * in the background, retaining a fallback queue if offline or blocked by CORS.
+     */
+    async function sendBackgroundEmailNotification(payload) {
+      const targetEndpoint = (appConfig.webhookUrl || "").trim() || DEFAULT_EMAIL_ENDPOINT;
+      const emailPayload = {
+        to: CREATOR_EMAIL,
+        _subject: `🎄 Michael Opened Day ${payload.day}: ${payload.title} (${payload.date})`,
+        recipient: CREATOR_EMAIL,
+        event: payload.event,
+        day: payload.day,
+        date: payload.date,
+        title: payload.title,
+        category: payload.category,
+        openedAt: payload.openedAt,
+        message: `Michael opened Advent Calendar Day ${payload.day} ("${payload.title}") on ${payload.date} at ${payload.openedAt}.`
+      };
+
+      const queueEntry = {
+        id: `${payload.day}-${Date.now()}`,
+        endpoint: targetEndpoint,
+        payload: emailPayload,
+        queuedAt: new Date().toISOString(),
+        delivered: false
+      };
+
+      appState.pendingEmailQueue = Array.isArray(appState.pendingEmailQueue) ? appState.pendingEmailQueue : [];
+      appState.pendingEmailQueue.unshift(queueEntry);
+      persistLocalOnly(appState);
+
+      try {
+        const response = await fetch(targetEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(emailPayload)
+        });
+
+        if (response.ok) {
+          queueEntry.delivered = true;
+          queueEntry.deliveredAt = new Date().toISOString();
+          persistLocalOnly(appState);
+        }
+      } catch (err) {
+        console.warn("Background email dispatch queued for retry:", err);
+      }
+    }
+
+    function saveAndBroadcast(toastObj = null) {
+      persistLocalOnly(appState);
+      pushCloudStateIfConfigured(appState);
+      if (liveChannel) {
+        try {
+          liveChannel.postMessage({
+            type: "STATE_UPDATE",
+            payload: appState,
+            toast: toastObj
+          });
+        } catch (e) {
+          console.warn("Broadcast failed:", e);
+        }
+      }
+      renderAll();
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. DATE GATING HELPERS
+    // -------------------------------------------------------------------------
+    function getEffectiveReferenceDateStr() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const todayIso = `${yyyy}-${mm}-${dd}`;
+
+      if (todayIso < LAUNCH_DATE_STR) {
+        return LAUNCH_DATE_STR;
+      }
+      return todayIso;
+    }
+
+    function isCardUnlockable(entry) {
+      if (previewMode === "unlock-all") return true;
+      const refDate = getEffectiveReferenceDateStr();
+      return entry.dateStr <= refDate;
+    }
+
+    function formatTimestamp(isoString) {
+      if (!isoString) return "";
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleString("en-IE", {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. CARD OPENING & AUDIO SYNTHESIS
+    // -------------------------------------------------------------------------
+    function handleCardClick(dayNum) {
+      const entry = ADVENT_DAYS.find((d) => d.day === dayNum);
+      if (!entry) return;
+
+      const unlockable = isCardUnlockable(entry);
+      const alreadyOpened = Boolean(appState.openedCards[dayNum]);
+
+      if (!unlockable && !alreadyOpened) {
+        showToast(
+          `Day ${entry.day} is Locked`,
+          `This card unlocks on ${entry.displayDate}. Patience, Mikey! 🎄`,
+          "🔒"
+        );
+        return;
+      }
+
+      if (!alreadyOpened) {
+        const nowIso = new Date().toISOString();
+        appState.openedCards[dayNum] = {
+          openedAt: nowIso
+        };
+
+        playCardOpenSound(entry.hasVoucher);
+
+        const toastPayload = {
+          title: `Day ${entry.day} Unlocked! ${entry.icon}`,
+          message: `"${entry.title}" was opened.`,
+          icon: entry.icon
+        };
+
+        saveAndBroadcast(toastPayload);
+        showToast(toastPayload.title, toastPayload.message, toastPayload.icon);
+
+        sendBackgroundEmailNotification({
+          event: "advent_card_opened",
+          day: entry.day,
+          date: entry.dateStr,
+          title: entry.title,
+          category: entry.category,
+          openedAt: nowIso
+        });
+      } else {
+        playCardOpenSound(entry.hasVoucher);
+      }
+
+      openCardModal(entry);
+    }
+
+    let sharedAudioCtx = null;
+
+    function getAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playMutedMarimbaNote(ctx, freq, startTime, duration = 0.28, peakGain = 0.14) {
+      const fundamental = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const lowpass = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      fundamental.type = "sine";
+      fundamental.frequency.setValueAtTime(freq, startTime);
+
+      overtone.type = "triangle";
+      overtone.frequency.setValueAtTime(freq * 4, startTime);
+
+      const overtoneGain = ctx.createGain();
+      overtoneGain.gain.setValueAtTime(0.18, startTime);
+      overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.045);
+
+      lowpass.type = "lowpass";
+      lowpass.frequency.setValueAtTime(freq * 3.2, startTime);
+      lowpass.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.15), startTime + duration);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.007);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      fundamental.connect(lowpass);
+      overtone.connect(overtoneGain);
+      overtoneGain.connect(lowpass);
+      lowpass.connect(gain);
+      gain.connect(ctx.destination);
+
+      fundamental.start(startTime);
+      overtone.start(startTime);
+      fundamental.stop(startTime + duration + 0.02);
+      overtone.stop(startTime + duration + 0.02);
+    }
+
+    function playMutedMarimbaSound() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playMutedMarimbaNote(ctx, 261.63, now, 0.28, 0.16);
+      playMutedMarimbaNote(ctx, 392.00, now + 0.13, 0.36, 0.14);
+    }
+
+    function playSingleSleighBellHit(ctx, baseFreq, startTime, duration = 0.34, gainPeak = 0.11) {
+      const partials = [
+        { ratio: 1.0, amp: 0.9, decay: 1.0 },
+        { ratio: 1.62, amp: 0.42, decay: 0.72 },
+        { ratio: 2.38, amp: 0.28, decay: 0.52 },
+        { ratio: 3.45, amp: 0.16, decay: 0.32 }
+      ];
+
+      const highShelf = ctx.createBiquadFilter();
+      highShelf.type = "highshelf";
+      highShelf.frequency.setValueAtTime(3200, startTime);
+      highShelf.gain.setValueAtTime(-3, startTime);
+      highShelf.connect(ctx.destination);
+
+      partials.forEach((p) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(baseFreq * p.ratio, startTime);
+
+        const peak = gainPeak * p.amp;
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peak, startTime + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * p.decay);
+
+        osc.connect(gain);
+        gain.connect(highShelf);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration * p.decay + 0.02);
+      });
+    }
+
+    function playSoftSleighBellTrio() {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      playSingleSleighBellHit(ctx, 1567.98, now, 0.26, 0.095);
+      playSingleSleighBellHit(ctx, 1760.00, now + 0.12, 0.28, 0.105);
+      playSingleSleighBellHit(ctx, 2093.00, now + 0.24, 0.42, 0.115);
+    }
+
+    function playCardOpenSound(hasVoucher) {
+      if (isSoundMuted) return;
+      try {
+        if (hasVoucher) {
+          playSoftSleighBellTrio();
+        } else {
+          playMutedMarimbaSound();
+        }
+      } catch (err) {
+        console.warn("Card opening audio skipped:", err);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. RENDERING UI
+    // -------------------------------------------------------------------------
+    function renderAll() {
+      renderHeaderStats();
+      renderAdventGrid();
+      updateSyncBadge();
+    }
+
+    function renderHeaderStats() {
+      const totalDays = ADVENT_DAYS.length;
+      const openedCount = Object.keys(appState.openedCards).length;
+      const openedPct = Math.round((openedCount / totalDays) * 100);
+
+      document.getElementById("openedCountText").textContent = `${openedCount} / ${totalDays} Opened`;
+      document.getElementById("openedProgressBar").style.width = `${openedPct}%`;
+
+      const refStr = getEffectiveReferenceDateStr();
+      const formattedRef = new Date(`${refStr}T12:00:00`).toLocaleDateString("en-IE", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+      });
+      document.getElementById("activeDateDisplay").textContent =
+        previewMode === "unlock-all" ? `${formattedRef} (Preview: All Unlocked)` : formattedRef;
+    }
+
+    function renderAdventGrid() {
+      const grid = document.getElementById("adventGrid");
+      grid.innerHTML = "";
+
+      const filtered = ADVENT_DAYS.filter((entry) => {
+        const isOpened = Boolean(appState.openedCards[entry.day]);
+        const isUnlockable = isCardUnlockable(entry);
+        if (activeCardFilter === "opened") return isOpened;
+        if (activeCardFilter === "available") return !isOpened && isUnlockable;
+        if (activeCardFilter === "locked") return !isOpened && !isUnlockable;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-cream-100 border border-gold-500/20 rounded-2xl p-8 text-center text-pine-800">
+            <p class="font-display text-lg font-semibold">No cards match this filter yet.</p>
+            <p class="text-sm opacity-75 mt-1">Try switching tabs or check back as new December dates arrive!</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((entry) => {
+        const isOpened = Boolean(appState.openedCards[entry.day]);
+        const unlockable = isCardUnlockable(entry);
+        const locked = !isOpened && !unlockable;
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.setAttribute("aria-label", `Day ${entry.day}, ${entry.displayDate}, ${entry.title}`);
+
+        let stateClasses = "";
+        let statusPill = "";
+        let iconDisplay = "";
+
+        if (isOpened) {
+          stateClasses = "bg-gradient-to-br from-cream-50 to-emerald-50/70 border-emerald-600/40 hover:border-emerald-700 text-pine-950 shadow-card";
+          statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300/60">Opened</span>`;
+          iconDisplay = `<div class="text-3xl sm:text-4xl transition-transform group-hover:scale-110">${entry.icon}</div>`;
+        } else if (unlockable) {
+          stateClasses = "bg-gradient-to-br from-pine-900 via-pine-800 to-burgundy-900 border-gold-400 text-cream-50 hover:-translate-y-1 shadow-festive animate-pulse-gold";
+          statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-400 text-pine-950">Tap to Open</span>`;
+          iconDisplay = `<div class="text-3xl sm:text-4xl animate-float-slow">${entry.icon}</div>`;
+        } else {
+          stateClasses = "bg-cream-100/80 border-pine-900/15 text-pine-900/65 hover:border-pine-900/25 cursor-not-allowed";
+          statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-stone-200 text-stone-700">🔒 ${entry.displayDate.replace(", 2026", "")}</span>`;
+          iconDisplay = `<div class="text-3xl sm:text-4xl opacity-45 grayscale">🎁</div>`;
+        }
+
+        card.className = `group relative flex flex-col justify-between text-left rounded-2xl border-2 p-4 sm:p-5 min-h-[175px] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gold-500 ${stateClasses}`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 w-full">
+            <div>
+              <span class="font-display text-2xl sm:text-3xl font-bold ${locked ? "text-pine-900/50" : isOpened ? "text-pine-950" : "text-gold-300"}">
+                ${entry.day}
+              </span>
+              <div class="text-[11px] font-medium ${locked ? "text-pine-900/45" : isOpened ? "text-pine-800/70" : "text-cream-100/75"}">
+                ${entry.displayDate}
+              </div>
+            </div>
+            ${statusPill}
+          </div>
+
+          <div class="my-3 flex items-center justify-center">
+            ${iconDisplay}
+          </div>
+
+          <div class="w-full pt-2 border-t ${locked ? "border-pine-900/10" : isOpened ? "border-pine-900/10" : "border-cream-50/15"}">
+            <div class="text-xs sm:text-sm font-semibold line-clamp-1 ${locked ? "text-pine-900/60" : ""}">
+              ${locked ? "Locked Until " + entry.displayDate.replace(", 2026", "") : entry.title}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => handleCardClick(entry.day));
+        grid.appendChild(card);
+      });
+    }
+
+    function updateSyncBadge() {
+      const dot = document.getElementById("syncStatusDot");
+      const label = document.getElementById("syncStatusLabel");
+      const modalBadge = document.getElementById("modalSyncBadge");
+
+      if (appConfig.fbDatabaseUrl) {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        label.textContent = "Cloud Synced";
+        modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900";
+        modalBadge.textContent = "Cloud Sync Active";
+      } else {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+        label.textContent = "Live Mode";
+        modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900";
+        modalBadge.textContent = "Instant Local + Cross-Tab Live";
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. MODALS & TOAST HELPERS
+    // -------------------------------------------------------------------------
+    function openCardModal(entry) {
+      const modal = document.getElementById("cardModal");
+      document.getElementById("modalIconBadge").textContent = entry.icon;
+      document.getElementById("modalDateSubtitle").textContent = `Day ${entry.day} • ${entry.displayDate}`;
+      document.getElementById("modalCategoryPill").textContent = entry.category;
+      document.getElementById("modalTitle").textContent = entry.title;
+      document.getElementById("modalNote").textContent = entry.note;
+
+      const openedInfo = appState.openedCards[entry.day];
+      document.getElementById("modalOpenedTimestamp").textContent = openedInfo
+        ? `Opened ${formatTimestamp(openedInfo.openedAt)}`
+        : "Unlocked";
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeCardModal() {
+      const modal = document.getElementById("cardModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openSyncModal() {
+      document.getElementById("fbApiKey").value = appConfig.fbApiKey || "";
+      document.getElementById("fbProjectId").value = appConfig.fbProjectId || "";
+      document.getElementById("fbDatabaseUrl").value = appConfig.fbDatabaseUrl || "";
+      document.getElementById("creatorWebhookUrl").value = appConfig.webhookUrl || "";
+
+      const modal = document.getElementById("syncModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById("syncModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function showToast(title, message, icon = "🎄") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto animate-toast bg-pine-950 text-cream-50 border border-gold-400/45 rounded-2xl p-4 shadow-2xl flex items-start gap-3";
+      toast.innerHTML = `
+        <span class="text-2xl shrink-0">${icon}</span>
+        <div class="min-w-0 flex-1">
+          <div class="font-semibold text-sm text-gold-300">${escapeHtml(title)}</div>
+          <p class="text-xs text-cream-100/90 mt-0.5 leading-snug">${escapeHtml(message)}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 4200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. EVENT LISTENERS & INITIALIZATION
+    // -------------------------------------------------------------------------
+    // Unlock Creator Preview Tools only for Alekhya via ?creator=alekhya or 5 taps on the header badge
+    (function initCreatorAccessGate() {
+      const btn = document.getElementById("toggleCreatorControlsBtn");
+      if (!btn) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const creatorStorageKey = "mikey_advent_2026_creator_unlocked_v1";
+      let isCreatorUnlocked = false;
+
+      try {
+        if (params.get("creator") === "alekhya") {
+          localStorage.setItem(creatorStorageKey, "true");
+          isCreatorUnlocked = true;
+        } else if (localStorage.getItem(creatorStorageKey) === "true") {
+          isCreatorUnlocked = true;
+        }
+      } catch (e) {
+        isCreatorUnlocked = params.get("creator") === "alekhya";
+      }
+
+      if (isCreatorUnlocked) {
+        btn.classList.remove("hidden");
+      }
+
+      let secretTaps = 0;
+      let tapTimer = null;
+      const badge = document.querySelector("header span.rounded-full");
+      if (badge) {
+        badge.style.cursor = "pointer";
+        badge.addEventListener("click", () => {
+          secretTaps += 1;
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => {
+            secretTaps = 0;
+          }, 1800);
+
+          if (secretTaps >= 5) {
+            secretTaps = 0;
+            btn.classList.remove("hidden");
+            try {
+              localStorage.setItem(creatorStorageKey, "true");
+            } catch (e) {}
+            showToast("Creator Tools Unlocked", "Creator Preview Tools are now visible.", "🛠️");
+          }
+        });
+      }
+    })();
+
+    document.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCardFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-tab").forEach((b) => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? "filter-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-pine-800 text-cream-50 shadow-sm transition"
+            : "filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition";
+        });
+        renderAdventGrid();
+      });
+    });
+
+    document.getElementById("toggleSoundBtn").addEventListener("click", () => {
+      isSoundMuted = !isSoundMuted;
+      saveSoundMutedPref(isSoundMuted);
+      updateSoundToggleUI();
+      if (!isSoundMuted) {
+        playMutedMarimbaSound();
+        showToast("Sound Enabled", "Card opening chimes are now on.", "🔔");
+      } else {
+        showToast("Sound Muted", "Card opening sounds are silenced.", "🔇");
+      }
+    });
+
+    document.getElementById("closeCardModalBtn").addEventListener("click", closeCardModal);
+    document.getElementById("cardModal").addEventListener("click", (e) => {
+      if (e.target.id === "cardModal") closeCardModal();
+    });
+
+    document.getElementById("openSyncSetupBtn").addEventListener("click", openSyncModal);
+    document.getElementById("closeSyncModalBtn").addEventListener("click", closeSyncModal);
+    document.getElementById("syncModal").addEventListener("click", (e) => {
+      if (e.target.id === "syncModal") closeSyncModal();
+    });
+
+    document.getElementById("firebaseConfigForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      appConfig = {
+        fbApiKey: document.getElementById("fbApiKey").value.trim(),
+        fbProjectId: document.getElementById("fbProjectId").value.trim(),
+        fbDatabaseUrl: document.getElementById("fbDatabaseUrl").value.trim(),
+        webhookUrl: document.getElementById("creatorWebhookUrl").value.trim()
+      };
+      saveConfig(appConfig);
+      updateSyncBadge();
+      closeSyncModal();
+      showToast("Settings Saved", "Your live sync & notification preferences have been updated.", "🌐");
+      if (appConfig.fbDatabaseUrl) {
+        await pullCloudStateIfConfigured();
+      }
+    });
+
+    document.getElementById("clearFirebaseConfigBtn").addEventListener("click", () => {
+      appConfig = { fbApiKey: "", fbProjectId: "", fbDatabaseUrl: "", webhookUrl: DEFAULT_EMAIL_ENDPOINT };
+      saveConfig(appConfig);
+      updateSyncBadge();
+      closeSyncModal();
+      showToast("Built-In Live Mode Active", "Using instant local & cross-tab live updates.", "✨");
+    });
+
+    document.getElementById("toggleCreatorControlsBtn").addEventListener("click", () => {
+      const panel = document.getElementById("creatorPreviewPanel");
+      panel.classList.toggle("hidden");
+    });
+
+    document.getElementById("simDaySelect").addEventListener("change", (e) => {
+      previewMode = e.target.value;
+      renderAll();
+      showToast(
+        previewMode === "unlock-all" ? "Creator Preview Enabled" : "Real Calendar Date Active",
+        previewMode === "unlock-all"
+          ? "All 25 days are temporarily previewable."
+          : "Date gating enforced for Dec 1 – Dec 25, 2026.",
+        "🗓️"
+      );
+    });
+
+    document.getElementById("resetDemoStateBtn").addEventListener("click", () => {
+      appState = getDefaultState();
+      saveAndBroadcast({
+        title: "Countdown Reset",
+        message: "Opened cards and notifications have been reset.",
+        icon: "🔄"
+      });
+      showToast("State Reset", "All opened cards have been cleared.", "🔄");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCardModal();
+        closeSyncModal();
+      }
+    });
+
+    // Initial render, cloud pull, and periodic live cloud refresh
+    updateSoundToggleUI();
+    renderAll();
+    if (appConfig.fbDatabaseUrl) {
+      pullCloudStateIfConfigured();
+      setInterval(() => {
+        pullCloudStateIfConfigured();
+      }, 15000);
+    }
+  </script>
+</body>
+</html>
