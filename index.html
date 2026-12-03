@@ -680,6 +680,26 @@
       };
     }
 
+    function normalizeOpenedCards(rawOpened) {
+      const normalized = {};
+      if (!rawOpened) return normalized;
+      if (Array.isArray(rawOpened)) {
+        rawOpened.forEach((val, idx) => {
+          if (idx > 0 && val && typeof val === "object" && val.openedAt) {
+            normalized[String(idx)] = val;
+          }
+        });
+      } else if (typeof rawOpened === "object") {
+        Object.keys(rawOpened).forEach((key) => {
+          const val = rawOpened[key];
+          if (val && typeof val === "object" && val.openedAt) {
+            normalized[String(key)] = val;
+          }
+        });
+      }
+      return normalized;
+    }
+
     function loadConfig() {
       try {
         const raw = localStorage.getItem(CONFIG_KEY);
@@ -722,7 +742,7 @@
         if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
         return {
-          openedCards: parsed.openedCards || {},
+          openedCards: normalizeOpenedCards(parsed.openedCards),
           pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : []
         };
       } catch (e) {
@@ -845,12 +865,14 @@
       try {
         const cleanUrl = dbUrl.replace(/\/+$/, "");
         const authQuery = appConfig.fbApiKey ? `?auth=${encodeURIComponent(appConfig.fbApiKey)}` : "";
-        const res = await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`);
+        const res = await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`, {
+          cache: "no-store"
+        });
         if (res.ok) {
           const remoteData = await res.json();
           if (remoteData && typeof remoteData === "object") {
-            const prevOpened = appState.openedCards || {};
-            const remoteOpened = remoteData.openedCards || {};
+            const prevOpened = normalizeOpenedCards(appState.openedCards);
+            const remoteOpened = normalizeOpenedCards(remoteData.openedCards);
             const mergedOpened = { ...remoteOpened, ...prevOpened };
             const prevCount = Object.keys(prevOpened).length;
             const nextCount = Object.keys(mergedOpened).length;
@@ -871,7 +893,7 @@
             if (nextCount > prevCount) {
               showToast("Live Update Synced", "A newly opened countdown card appeared.", "✨");
             }
-          } else if (Object.keys(appState.openedCards || {}).length > 0) {
+          } else if (Object.keys(normalizeOpenedCards(appState.openedCards)).length > 0) {
             pushCloudStateIfConfigured(appState);
           }
         }
@@ -1550,6 +1572,11 @@
         setInterval(() => {
           pullCloudStateIfConfigured();
         }, 15000);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) {
+            pullCloudStateIfConfigured();
+          }
+        });
       }
     }
 
