@@ -145,8 +145,8 @@
             class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-pine-950/50 hover:bg-pine-950/75 text-cream-100 border border-gold-400/25 text-sm font-medium transition active:scale-[0.98]"
             title="Live Sync & Background Email Settings"
           >
-            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span id="syncStatusLabel">Live Mode</span>
+            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="syncStatusLabel">Cloud Synced</span>
           </button>
         </div>
       </div>
@@ -166,7 +166,7 @@
         <div class="bg-pine-950/40 border border-cream-50/10 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <div class="text-[11px] uppercase tracking-wider text-cream-100/65 font-semibold">Calendar Date Gate</div>
-            <div id="activeDateDisplay" class="text-sm font-semibold text-gold-300">Tuesday, Dec 1, 2026</div>
+            <div id="activeDateDisplay" class="text-sm font-semibold text-gold-300">Thursday, Dec 3, 2026</div>
           </div>
           <button
             id="toggleCreatorControlsBtn"
@@ -311,15 +311,15 @@
         <div class="bg-cream-100 border border-gold-500/25 rounded-2xl p-4 space-y-2">
           <div class="font-semibold text-pine-950 flex items-center justify-between">
             <span>How Live Sharing Works</span>
-            <span id="modalSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">Instant Local + Cross-Tab Live</span>
+            <span id="modalSyncBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">Cloud Realtime DB Connected</span>
           </div>
           <p class="text-xs text-pine-800/85 leading-relaxed">
-            Progress saves immediately in your browser and updates open tabs via <strong>BroadcastChannel + storage</strong>. To sync live across separate phones/browsers over the internet (so Alekhya sees Michael open cards on her own phone in real time), connect a <strong>Realtime Database</strong> URL below.
+            Connected to your Firebase Realtime Database so both your phone and Michael’s phone stay synced automatically in real time whenever a door is opened.
           </p>
         </div>
 
         <form id="firebaseConfigForm" class="space-y-3">
-          <div class="font-semibold text-pine-950">Optional Cloud Sync Config (Multi-Device Real-Time)</div>
+          <div class="font-semibold text-pine-950">Cloud Sync Config (Multi-Device Real-Time)</div>
           <div>
             <label for="fbApiKey" class="block text-xs font-medium text-pine-800 mb-1">API Key (optional)</label>
             <input id="fbApiKey" type="text" placeholder="AIzaSy..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
@@ -327,25 +327,34 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="fbProjectId" class="block text-xs font-medium text-pine-800 mb-1">Project ID (optional)</label>
-              <input id="fbProjectId" type="text" placeholder="mikey-advent-2026" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <input id="fbProjectId" type="text" placeholder="super-spoon-3ede0" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
             </div>
             <div>
               <label for="fbDatabaseUrl" class="block text-xs font-medium text-pine-800 mb-1">Realtime Database URL</label>
-              <input id="fbDatabaseUrl" type="text" placeholder="https://mikey-advent-2026-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <input id="fbDatabaseUrl" type="text" placeholder="https://super-spoon-3ede0-default-rtdb.europe-west1.firebasedatabase.app" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500" />
             </div>
           </div>
 
           <div class="pt-2 border-t border-pine-900/10 space-y-2">
-            <label for="creatorWebhookUrl" class="block text-xs font-semibold text-pine-950">
-              Background Email Endpoint (Recipient: alekhyaaluru97@gmail.com)
-            </label>
+            <div class="flex items-center justify-between gap-2">
+              <label for="creatorWebhookUrl" class="block text-xs font-semibold text-pine-950">
+                Background Email Endpoint (Recipient: alekhyaaluru97@gmail.com)
+              </label>
+              <button
+                id="sendTestEmailBtn"
+                type="button"
+                class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] font-semibold transition"
+              >
+                Send Test Email
+              </button>
+            </div>
             <input
               id="creatorWebhookUrl"
               type="url"
-              placeholder="https://formsubmit.co/ajax/alekhyaaluru97@gmail.com"
+              placeholder="https://formsubmit.co/ajax/14059af7c7b114cabe11cb66fad658d5"
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-pine-900/20 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500"
             />
-            <p class="text-[11px] text-pine-800/75">
+            <p id="emailTestStatusText" class="text-[11px] text-pine-800/75">
               Silently sends card-open payloads addressed to <strong>alekhyaaluru97@gmail.com</strong> in the background whenever a new card is opened.
             </p>
           </div>
@@ -356,7 +365,7 @@
               type="button"
               class="px-4 py-2 rounded-xl bg-cream-200 hover:bg-cream-200/80 text-pine-950 text-xs font-semibold transition"
             >
-              Use Built-In Live Mode
+              Restore Default Cloud Sync
             </button>
             <button
               type="submit"
@@ -381,7 +390,7 @@
      * 1. Complete 25-day Advent Calendar entries (Dec 1 – Dec 25, 2026)
      * 2. Date gating enforced against Dec 1, 2026 (cardDate <= activeDate) + Creator Preview toggle
      * 3. Synthesized Web Audio chimes (Soft Sleigh Bell Trio for voucher/activity days, Muted Marimba for non-voucher days) + Mute toggle
-     * 4. Real-time sync (BroadcastChannel + optional cloud Realtime Database polling/push) & silent background email dispatch to alekhyaaluru97@gmail.com
+     * 4. Real-time sync (BroadcastChannel + Firebase Realtime Database) & silent background email dispatch to alekhyaaluru97@gmail.com
      */
 
     // -------------------------------------------------------------------------
@@ -649,10 +658,20 @@
     const SOUND_PREF_KEY = "mikey_advent_2026_sound_muted_v1";
     const CHANNEL_NAME = "mikey_advent_2026_live_channel";
     const CREATOR_EMAIL = "alekhyaaluru97@gmail.com";
-    const DEFAULT_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${CREATOR_EMAIL}`;
+    const DEFAULT_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/14059af7c7b114cabe11cb66fad658d5";
+    const DEFAULT_FIREBASE_DB_URL = "https://super-spoon-3ede0-default-rtdb.europe-west1.firebasedatabase.app";
 
     // Reference date gating: Dec 1, 2026 (or current date if >= Dec 1, 2026)
     const LAUNCH_DATE_STR = "2026-12-01";
+
+    function getDefaultRealDateStr() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const todayIso = `${yyyy}-${mm}-${dd}`;
+      return todayIso < LAUNCH_DATE_STR ? LAUNCH_DATE_STR : todayIso;
+    }
 
     function getDefaultState() {
       return {
@@ -664,15 +683,28 @@
     function loadConfig() {
       try {
         const raw = localStorage.getItem(CONFIG_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
+        if (!raw) {
+          return {
+            fbApiKey: "",
+            fbProjectId: "super-spoon-3ede0",
+            fbDatabaseUrl: DEFAULT_FIREBASE_DB_URL,
+            webhookUrl: DEFAULT_EMAIL_ENDPOINT
+          };
+        }
+        const parsed = JSON.parse(raw);
         return {
           fbApiKey: parsed.fbApiKey || "",
-          fbProjectId: parsed.fbProjectId || "",
-          fbDatabaseUrl: parsed.fbDatabaseUrl || "",
+          fbProjectId: parsed.fbProjectId || "super-spoon-3ede0",
+          fbDatabaseUrl: (parsed.fbDatabaseUrl && parsed.fbDatabaseUrl.trim()) || DEFAULT_FIREBASE_DB_URL,
           webhookUrl: (parsed.webhookUrl && parsed.webhookUrl.trim()) || DEFAULT_EMAIL_ENDPOINT
         };
       } catch (e) {
-        return { fbApiKey: "", fbProjectId: "", fbDatabaseUrl: "", webhookUrl: DEFAULT_EMAIL_ENDPOINT };
+        return {
+          fbApiKey: "",
+          fbProjectId: "super-spoon-3ede0",
+          fbDatabaseUrl: DEFAULT_FIREBASE_DB_URL,
+          webhookUrl: DEFAULT_EMAIL_ENDPOINT
+        };
       }
     }
 
@@ -698,11 +730,27 @@
       }
     }
 
+    function loadSoundMutedPref() {
+      try {
+        return localStorage.getItem(SOUND_PREF_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveSoundMutedPref(muted) {
+      try {
+        localStorage.setItem(SOUND_PREF_KEY, muted ? "true" : "false");
+      } catch (e) {
+        console.warn("Could not save sound preference:", e);
+      }
+    }
+
     let appState = loadState();
     let appConfig = loadConfig();
     let isSoundMuted = loadSoundMutedPref();
-    let activeCardFilter = "all";
-    let previewMode = "real"; // "real" | "unlock-all"
+    let activeFilter = "all";
+    let simulatedDateMode = "real"; // "real" | "unlock-all"
 
     let liveChannel = null;
     try {
@@ -712,8 +760,10 @@
           const data = event.data;
           if (data && data.type === "STATE_UPDATE" && data.payload) {
             appState = {
-              openedCards: data.payload.openedCards || {},
-              pendingEmailQueue: Array.isArray(data.payload.pendingEmailQueue) ? data.payload.pendingEmailQueue : []
+              openedCards: { ...(data.payload.openedCards || {}), ...(appState.openedCards || {}) },
+              pendingEmailQueue: Array.isArray(data.payload.pendingEmailQueue)
+                ? data.payload.pendingEmailQueue
+                : appState.pendingEmailQueue || []
             };
             persistLocalOnly(appState);
             renderAll();
@@ -733,8 +783,10 @@
         try {
           const parsed = JSON.parse(event.newValue);
           appState = {
-            openedCards: parsed.openedCards || {},
-            pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : []
+            openedCards: { ...(parsed.openedCards || {}), ...(appState.openedCards || {}) },
+            pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue)
+              ? parsed.pendingEmailQueue
+              : appState.pendingEmailQueue || []
           };
           renderAll();
         } catch (e) {
@@ -748,22 +800,6 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
       } catch (e) {
         console.warn("Could not save state locally:", e);
-      }
-    }
-
-    function loadSoundMutedPref() {
-      try {
-        return localStorage.getItem(SOUND_PREF_KEY) === "true";
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function saveSoundMutedPref(muted) {
-      try {
-        localStorage.setItem(SOUND_PREF_KEY, muted ? "true" : "false");
-      } catch (e) {
-        console.warn("Could not save sound preference:", e);
       }
     }
 
@@ -788,9 +824,10 @@
     }
 
     async function pushCloudStateIfConfigured(stateObj) {
-      if (!appConfig.fbDatabaseUrl) return;
+      const dbUrl = (appConfig.fbDatabaseUrl || "").trim() || DEFAULT_FIREBASE_DB_URL;
+      if (!dbUrl) return;
       try {
-        const cleanUrl = appConfig.fbDatabaseUrl.replace(/\/+$/, "");
+        const cleanUrl = dbUrl.replace(/\/+$/, "");
         const authQuery = appConfig.fbApiKey ? `?auth=${encodeURIComponent(appConfig.fbApiKey)}` : "";
         await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`, {
           method: "PUT",
@@ -803,28 +840,39 @@
     }
 
     async function pullCloudStateIfConfigured() {
-      if (!appConfig.fbDatabaseUrl) return;
+      const dbUrl = (appConfig.fbDatabaseUrl || "").trim() || DEFAULT_FIREBASE_DB_URL;
+      if (!dbUrl) return;
       try {
-        const cleanUrl = appConfig.fbDatabaseUrl.replace(/\/+$/, "");
+        const cleanUrl = dbUrl.replace(/\/+$/, "");
         const authQuery = appConfig.fbApiKey ? `?auth=${encodeURIComponent(appConfig.fbApiKey)}` : "";
         const res = await fetch(`${cleanUrl}/mikey_advent_2026.json${authQuery}`);
         if (res.ok) {
           const remoteData = await res.json();
           if (remoteData && typeof remoteData === "object") {
-            const prevCount = Object.keys(appState.openedCards || {}).length;
-            const nextOpened = remoteData.openedCards || {};
-            const nextCount = Object.keys(nextOpened).length;
+            const prevOpened = appState.openedCards || {};
+            const remoteOpened = remoteData.openedCards || {};
+            const mergedOpened = { ...remoteOpened, ...prevOpened };
+            const prevCount = Object.keys(prevOpened).length;
+            const nextCount = Object.keys(mergedOpened).length;
 
             appState = {
-              openedCards: nextOpened,
-              pendingEmailQueue: Array.isArray(remoteData.pendingEmailQueue) ? remoteData.pendingEmailQueue : []
+              openedCards: mergedOpened,
+              pendingEmailQueue: Array.isArray(remoteData.pendingEmailQueue)
+                ? remoteData.pendingEmailQueue
+                : appState.pendingEmailQueue || []
             };
             persistLocalOnly(appState);
             renderAll();
 
+            if (Object.keys(mergedOpened).length > Object.keys(remoteOpened).length) {
+              pushCloudStateIfConfigured(appState);
+            }
+
             if (nextCount > prevCount) {
               showToast("Live Update Synced", "A newly opened countdown card appeared.", "✨");
             }
+          } else if (Object.keys(appState.openedCards || {}).length > 0) {
+            pushCloudStateIfConfigured(appState);
           }
         }
       } catch (err) {
@@ -834,21 +882,23 @@
 
     /**
      * Silently dispatches a card-opening email payload to alekhyaaluru97@gmail.com
-     * in the background, retaining a fallback queue if offline or blocked by CORS.
+     * in the background, retaining a fallback queue if offline or blocked.
      */
     async function sendBackgroundEmailNotification(payload) {
       const targetEndpoint = (appConfig.webhookUrl || "").trim() || DEFAULT_EMAIL_ENDPOINT;
       const emailPayload = {
         to: CREATOR_EMAIL,
-        _subject: `🎄 Michael Opened Day ${payload.day}: ${payload.title} (${payload.date})`,
         recipient: CREATOR_EMAIL,
-        event: payload.event,
+        _subject: `🎄 Michael Opened Day ${payload.day}: ${payload.title} (${payload.date || payload.dateStr || ""})`,
+        _captcha: "false",
+        _template: "table",
+        event: payload.event || "advent_card_opened",
         day: payload.day,
-        date: payload.date,
+        date: payload.date || payload.dateStr || "",
         title: payload.title,
-        category: payload.category,
+        category: payload.category || "",
         openedAt: payload.openedAt,
-        message: `Michael opened Advent Calendar Day ${payload.day} ("${payload.title}") on ${payload.date} at ${payload.openedAt}.`
+        message: `Michael opened Advent Calendar Day ${payload.day} ("${payload.title}") on ${payload.date || payload.dateStr || ""} at ${payload.openedAt}.`
       };
 
       const queueEntry = {
@@ -877,10 +927,24 @@
           queueEntry.delivered = true;
           queueEntry.deliveredAt = new Date().toISOString();
           persistLocalOnly(appState);
+          return { ok: true, endpoint: targetEndpoint };
         }
+        return { ok: false, endpoint: targetEndpoint, status: response.status };
       } catch (err) {
         console.warn("Background email dispatch queued for retry:", err);
+        return { ok: false, endpoint: targetEndpoint, error: err };
       }
+    }
+
+    function sendEmailNotification(dayObj, openedAtIso) {
+      return sendBackgroundEmailNotification({
+        event: "advent_card_opened",
+        day: dayObj.day,
+        date: dayObj.dateStr,
+        title: dayObj.title,
+        category: dayObj.category,
+        openedAt: openedAtIso
+      });
     }
 
     function saveAndBroadcast(toastObj = null) {
@@ -904,20 +968,11 @@
     // 3. DATE GATING HELPERS
     // -------------------------------------------------------------------------
     function getEffectiveReferenceDateStr() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      const todayIso = `${yyyy}-${mm}-${dd}`;
-
-      if (todayIso < LAUNCH_DATE_STR) {
-        return LAUNCH_DATE_STR;
-      }
-      return todayIso;
+      return getDefaultRealDateStr();
     }
 
     function isCardUnlockable(entry) {
-      if (previewMode === "unlock-all") return true;
+      if (simulatedDateMode === "unlock-all") return true;
       const refDate = getEffectiveReferenceDateStr();
       return entry.dateStr <= refDate;
     }
@@ -973,14 +1028,7 @@
         saveAndBroadcast(toastPayload);
         showToast(toastPayload.title, toastPayload.message, toastPayload.icon);
 
-        sendBackgroundEmailNotification({
-          event: "advent_card_opened",
-          day: entry.day,
-          date: entry.dateStr,
-          title: entry.title,
-          category: entry.category,
-          openedAt: nowIso
-        });
+        sendEmailNotification(entry, nowIso);
       } else {
         playCardOpenSound(entry.hasVoucher);
       }
@@ -1120,13 +1168,13 @@
 
       const refStr = getEffectiveReferenceDateStr();
       const formattedRef = new Date(`${refStr}T12:00:00`).toLocaleDateString("en-IE", {
-        weekday: "short",
+        weekday: "long",
         month: "short",
         day: "numeric",
         year: "numeric"
       });
       document.getElementById("activeDateDisplay").textContent =
-        previewMode === "unlock-all" ? `${formattedRef} (Preview: All Unlocked)` : formattedRef;
+        simulatedDateMode === "unlock-all" ? `${formattedRef} (Preview: All Unlocked)` : formattedRef;
     }
 
     function renderAdventGrid() {
@@ -1136,9 +1184,9 @@
       const filtered = ADVENT_DAYS.filter((entry) => {
         const isOpened = Boolean(appState.openedCards[entry.day]);
         const isUnlockable = isCardUnlockable(entry);
-        if (activeCardFilter === "opened") return isOpened;
-        if (activeCardFilter === "available") return !isOpened && isUnlockable;
-        if (activeCardFilter === "locked") return !isOpened && !isUnlockable;
+        if (activeFilter === "opened") return isOpened;
+        if (activeFilter === "available") return !isOpened && isUnlockable;
+        if (activeFilter === "locked") return !isOpened && !isUnlockable;
         return true;
       });
 
@@ -1214,17 +1262,22 @@
       const dot = document.getElementById("syncStatusDot");
       const label = document.getElementById("syncStatusLabel");
       const modalBadge = document.getElementById("modalSyncBadge");
+      const activeDbUrl = (appConfig.fbDatabaseUrl || "").trim() || DEFAULT_FIREBASE_DB_URL;
 
-      if (appConfig.fbDatabaseUrl) {
+      if (activeDbUrl) {
         dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
         label.textContent = "Cloud Synced";
-        modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900";
-        modalBadge.textContent = "Cloud Sync Active";
+        if (modalBadge) {
+          modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900";
+          modalBadge.textContent = "Cloud Realtime DB Connected";
+        }
       } else {
         dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
         label.textContent = "Live Mode";
-        modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900";
-        modalBadge.textContent = "Instant Local + Cross-Tab Live";
+        if (modalBadge) {
+          modalBadge.className = "px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900";
+          modalBadge.textContent = "Instant Local + Cross-Tab Live";
+        }
       }
     }
 
@@ -1256,9 +1309,9 @@
 
     function openSyncModal() {
       document.getElementById("fbApiKey").value = appConfig.fbApiKey || "";
-      document.getElementById("fbProjectId").value = appConfig.fbProjectId || "";
-      document.getElementById("fbDatabaseUrl").value = appConfig.fbDatabaseUrl || "";
-      document.getElementById("creatorWebhookUrl").value = appConfig.webhookUrl || "";
+      document.getElementById("fbProjectId").value = appConfig.fbProjectId || "super-spoon-3ede0";
+      document.getElementById("fbDatabaseUrl").value = appConfig.fbDatabaseUrl || DEFAULT_FIREBASE_DB_URL;
+      document.getElementById("creatorWebhookUrl").value = appConfig.webhookUrl || DEFAULT_EMAIL_ENDPOINT;
 
       const modal = document.getElementById("syncModal");
       modal.classList.remove("hidden");
@@ -1303,7 +1356,6 @@
     // -------------------------------------------------------------------------
     // 7. EVENT LISTENERS & INITIALIZATION
     // -------------------------------------------------------------------------
-    // Unlock Creator Preview Tools only for Alekhya via ?creator=alekhya or 5 taps on the header badge
     (function initCreatorAccessGate() {
       const btn = document.getElementById("toggleCreatorControlsBtn");
       if (!btn) return;
@@ -1353,7 +1405,7 @@
 
     document.querySelectorAll(".filter-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeCardFilter = btn.getAttribute("data-filter");
+        activeFilter = btn.getAttribute("data-filter");
         document.querySelectorAll(".filter-tab").forEach((b) => {
           const isActive = b === btn;
           b.className = isActive
@@ -1387,13 +1439,45 @@
       if (e.target.id === "syncModal") closeSyncModal();
     });
 
+    document.getElementById("sendTestEmailBtn").addEventListener("click", async () => {
+      const statusEl = document.getElementById("emailTestStatusText");
+      const currentInputUrl = (document.getElementById("creatorWebhookUrl").value || "").trim() || DEFAULT_EMAIL_ENDPOINT;
+      appConfig.webhookUrl = currentInputUrl;
+      saveConfig(appConfig);
+
+      if (statusEl) {
+        statusEl.textContent = "Sending test email notification...";
+      }
+
+      const result = await sendBackgroundEmailNotification({
+        event: "advent_test_notification",
+        day: 0,
+        date: getDefaultRealDateStr(),
+        title: "Test Notification Ping",
+        category: "System Test",
+        openedAt: new Date().toISOString()
+      });
+
+      if (result && result.ok) {
+        if (statusEl) {
+          statusEl.textContent = `Test email sent to ${CREATOR_EMAIL}. Check Inbox (or Spam/Junk).`;
+        }
+        showToast("Test Email Sent", `Notification dispatched to ${CREATOR_EMAIL}.`, "✉️");
+      } else {
+        if (statusEl) {
+          statusEl.textContent = `Request attempted to ${currentInputUrl}. If unactivated, check ${CREATOR_EMAIL} for FormSubmit activation.`;
+        }
+        showToast("Check Email Activation", "If this is your first time, confirm FormSubmit in Gmail.", "📬");
+      }
+    });
+
     document.getElementById("firebaseConfigForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       appConfig = {
         fbApiKey: document.getElementById("fbApiKey").value.trim(),
-        fbProjectId: document.getElementById("fbProjectId").value.trim(),
-        fbDatabaseUrl: document.getElementById("fbDatabaseUrl").value.trim(),
-        webhookUrl: document.getElementById("creatorWebhookUrl").value.trim()
+        fbProjectId: document.getElementById("fbProjectId").value.trim() || "super-spoon-3ede0",
+        fbDatabaseUrl: document.getElementById("fbDatabaseUrl").value.trim() || DEFAULT_FIREBASE_DB_URL,
+        webhookUrl: document.getElementById("creatorWebhookUrl").value.trim() || DEFAULT_EMAIL_ENDPOINT
       };
       saveConfig(appConfig);
       updateSyncBadge();
@@ -1405,11 +1489,17 @@
     });
 
     document.getElementById("clearFirebaseConfigBtn").addEventListener("click", () => {
-      appConfig = { fbApiKey: "", fbProjectId: "", fbDatabaseUrl: "", webhookUrl: DEFAULT_EMAIL_ENDPOINT };
+      appConfig = {
+        fbApiKey: "",
+        fbProjectId: "super-spoon-3ede0",
+        fbDatabaseUrl: DEFAULT_FIREBASE_DB_URL,
+        webhookUrl: DEFAULT_EMAIL_ENDPOINT
+      };
       saveConfig(appConfig);
       updateSyncBadge();
       closeSyncModal();
-      showToast("Built-In Live Mode Active", "Using instant local & cross-tab live updates.", "✨");
+      showToast("Default Cloud Sync Restored", "Connected to Europe-West1 Firebase Realtime Database.", "✨");
+      pullCloudStateIfConfigured();
     });
 
     document.getElementById("toggleCreatorControlsBtn").addEventListener("click", () => {
@@ -1418,11 +1508,11 @@
     });
 
     document.getElementById("simDaySelect").addEventListener("change", (e) => {
-      previewMode = e.target.value;
+      simulatedDateMode = e.target.value;
       renderAll();
       showToast(
-        previewMode === "unlock-all" ? "Creator Preview Enabled" : "Real Calendar Date Active",
-        previewMode === "unlock-all"
+        simulatedDateMode === "unlock-all" ? "Creator Preview Enabled" : "Real Calendar Date Active",
+        simulatedDateMode === "unlock-all"
           ? "All 25 days are temporarily previewable."
           : "Date gating enforced for Dec 1 – Dec 25, 2026.",
         "🗓️"
@@ -1449,12 +1539,21 @@
     // Initial render, cloud pull, and periodic live cloud refresh
     updateSoundToggleUI();
     renderAll();
-    if (appConfig.fbDatabaseUrl) {
-      pullCloudStateIfConfigured();
-      setInterval(() => {
-        pullCloudStateIfConfigured();
-      }, 15000);
+
+    async function initCloudSync() {
+      if (appConfig.fbDatabaseUrl) {
+        try {
+          await pullCloudStateIfConfigured();
+        } catch (err) {
+          console.warn("Initial cloud pull skipped:", err);
+        }
+        setInterval(() => {
+          pullCloudStateIfConfigured();
+        }, 15000);
+      }
     }
+
+    initCloudSync();
   </script>
 </body>
 </html>
