@@ -110,7 +110,7 @@
 <body class="font-sans text-pine-950 antialiased selection:bg-gold-300 selection:text-pine-950">
 
   <!-- Top Festive Ribbon Banner -->
-  <header class="relative overflow-hidden bg-gradient-to-r from-pine-900 via-pine-800 to-burgundy-900 text-cream-50 border-b border-gold-400/30">
+  <header id="appHeader" class="relative overflow-hidden bg-gradient-to-r from-pine-900 via-pine-800 to-burgundy-900 text-cream-50 border-b border-gold-400/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <div class="space-y-2">
@@ -212,30 +212,30 @@
     </div>
   </header>
 
+  <!-- 404 Resource Not Found View (Shown when ACCESS_PAUSED is true) -->
+  <section id="paused404View" class="hidden max-w-2xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <div class="bg-white/95 border border-pine-900/15 rounded-3xl p-8 sm:p-10 text-center shadow-card space-y-5">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-cream-100 border border-pine-900/10 text-pine-900 font-display text-xl font-bold mx-auto">
+        404
+      </div>
+      <div class="space-y-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-pine-950">
+          404 — Resource Not Found
+        </h2>
+        <p class="text-sm sm:text-base text-pine-900/75 max-w-md mx-auto leading-relaxed">
+          The requested resource could not be found on this server or is currently unavailable.
+        </p>
+      </div>
+      <div class="pt-2 text-xs text-pine-900/50 font-mono">
+        ERR_RESOURCE_NOT_FOUND • HTTP 404
+      </div>
+    </div>
+  </section>
+
   <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+  <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
     <!-- Filter & Legend Strip -->
-    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-cream-100/90 border border-gold-500/20 rounded-2xl p-4 shadow-sm">
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter calendar cards">
-        <button data-filter="all" class="filter-tab active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-pine-800 text-cream-50 shadow-sm transition">
-          All 25 Days
-        </button>
-        <button data-filter="available" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
-          Ready to Open
-        </button>
-        <button data-filter="opened" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
-          Opened
-        </button>
-        <button data-filter="locked" class="filter-tab px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-cream-50 hover:bg-cream-200/70 text-pine-900 border border-pine-900/10 transition">
-          Upcoming / Locked
-        </button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-4 text-xs text-pine-800/85">
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span> Unlocked Today or Earlier</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Opened</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-400"></span> Locked Future Date</span>
       </div>
     </section>
 
@@ -661,6 +661,9 @@
     const DEFAULT_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/14059af7c7b114cabe11cb66fad658d5";
     const DEFAULT_FIREBASE_DB_URL = "https://super-spoon-3ede0-default-rtdb.europe-west1.firebasedatabase.app";
 
+    // Set to true to show 404 Resource Not Found and alert via email when opened while paused
+    const ACCESS_PAUSED = true;
+
     // Reference date gating: Dec 1, 2026 (or current date if >= Dec 1, 2026)
     const LAUNCH_DATE_STR = "2026-12-01";
 
@@ -676,8 +679,14 @@
     function getDefaultState() {
       return {
         openedCards: {},
-        pendingEmailQueue: []
+        pendingEmailQueue: [],
+        blockedAttempts: []
       };
+    }
+
+    function isMacOsUserAgent() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      return ua.includes("macintosh") || ua.includes("mac os x");
     }
 
     function normalizeOpenedCards(rawOpened) {
@@ -743,7 +752,8 @@
         const parsed = JSON.parse(raw);
         return {
           openedCards: normalizeOpenedCards(parsed.openedCards),
-          pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : []
+          pendingEmailQueue: Array.isArray(parsed.pendingEmailQueue) ? parsed.pendingEmailQueue : [],
+          blockedAttempts: Array.isArray(parsed.blockedAttempts) ? parsed.blockedAttempts : []
         };
       } catch (e) {
         return getDefaultState();
@@ -892,6 +902,15 @@
 
             if (nextCount > prevCount) {
               showToast("Live Update Synced", "A newly opened countdown card appeared.", "✨");
+              // Also trigger phone push alert on your device when a newly opened card syncs from Firebase
+              Object.keys(mergedOpened).forEach((dayKey) => {
+                if (!prevOpened[dayKey]) {
+                  const dayObj = ADVENT_DAYS.find((d) => String(d.day) === String(dayKey));
+                  if (dayObj) {
+                    sendPushNotification(dayObj, mergedOpened[dayKey].openedAt);
+                  }
+                }
+              });
             }
           } else if (Object.keys(normalizeOpenedCards(appState.openedCards)).length > 0) {
             pushCloudStateIfConfigured(appState);
@@ -903,61 +922,151 @@
     }
 
     /**
-     * Silently dispatches a card-opening email payload to alekhyaaluru97@gmail.com
-     * in the background, retaining a fallback queue if offline or blocked.
+     * Sends an instant push notification via ntfy.sh (zero-config mobile push backup).
+     */
+    async function sendPushNotification(dayObj, openedAtIso, isBlockedAttempt = false) {
+      try {
+        const title = isBlockedAttempt
+          ? `Paused Access Check: Attempt on Day ${dayObj ? dayObj.day : "Link"}`
+          : `Michael Opened Day ${dayObj.day}: ${dayObj.title}`;
+        const body = isBlockedAttempt
+          ? `Someone opened the link while access is paused (${formatTimestamp(openedAtIso || new Date().toISOString())})`
+          : `Opened on ${dayObj.displayDate} (${formatTimestamp(openedAtIso || new Date().toISOString())})`;
+
+        await fetch(DEFAULT_NTFY_TOPIC_URL, {
+          method: "POST",
+          keepalive: true,
+          headers: {
+            "Title": title,
+            "Priority": "high",
+            "Tags": isBlockedAttempt ? "pause_button,eyes" : "christmas_tree,gift"
+          },
+          body
+        });
+      } catch (err) {
+        console.warn("Push notification skipped:", err);
+      }
+    }
+
+    /**
+     * Silently logs a visit/click attempt while ACCESS_PAUSED is enabled
+     * and notifies you without unlocking any card.
+     */
+    async function recordPausedAccessAttempt(dayNum = null) {
+      const nowIso = new Date().toISOString();
+      const dayEntry = dayNum ? ADVENT_DAYS.find((d) => d.day === dayNum) : null;
+      const attemptRecord = {
+        id: `attempt-${Date.now()}`,
+        day: dayEntry ? dayEntry.day : null,
+        title: dayEntry ? dayEntry.title : "Page Visit / Link Opened",
+        attemptedAt: nowIso,
+        userAgent: navigator.userAgent || "unknown"
+      };
+
+      appState.blockedAttempts = Array.isArray(appState.blockedAttempts) ? appState.blockedAttempts : [];
+      appState.blockedAttempts.unshift(attemptRecord);
+      appState.blockedAttempts = appState.blockedAttempts.slice(0, 50);
+      saveAndBroadcast(null);
+
+      await sendPushNotification(dayEntry, nowIso, true);
+      await sendBackgroundEmailNotification({
+        event: "advent_paused_access_attempt",
+        day: dayEntry ? dayEntry.day : "page_visit",
+        date: dayEntry ? dayEntry.dateStr : getDefaultRealDateStr(),
+        title: dayEntry ? `${dayEntry.title} (Blocked - Access Paused)` : "Link Opened While Paused",
+        category: "Access Paused Alert",
+        openedAt: nowIso
+      });
+    }
+
+    /**
+     * Silently dispatches a notification payload using FormData + keepalive
+     * and records undelivered attempts in pendingEmailQueue for retry.
      */
     async function sendBackgroundEmailNotification(payload) {
       const targetEndpoint = (appConfig.webhookUrl || "").trim() || DEFAULT_EMAIL_ENDPOINT;
+      const nowIso = new Date().toISOString();
+      const dayLabel = payload.day ? `Day ${payload.day}` : "Page Visit";
       const emailPayload = {
+        ...payload,
         to: CREATOR_EMAIL,
         recipient: CREATOR_EMAIL,
-        _subject: `🎄 Michael Opened Day ${payload.day}: ${payload.title} (${payload.date || payload.dateStr || ""})`,
-        _captcha: "false",
-        _template: "table",
-        event: payload.event || "advent_card_opened",
-        day: payload.day,
-        date: payload.date || payload.dateStr || "",
-        title: payload.title,
-        category: payload.category || "",
-        openedAt: payload.openedAt,
-        message: `Michael opened Advent Calendar Day ${payload.day} ("${payload.title}") on ${payload.date || payload.dateStr || ""} at ${payload.openedAt}.`
+        _subject: `🎄 Michael Advent Alert (${dayLabel}): ${payload.title || payload.event} (${payload.date || ""})`,
+        message: `Advent calendar event "${payload.event}" (${dayLabel}: "${payload.title || ""}") at ${payload.openedAt || nowIso}.`
       };
 
       const queueEntry = {
-        id: `${payload.day}-${Date.now()}`,
+        id: `${payload.day || "visit"}-${Date.now()}`,
+        queuedAt: nowIso,
         endpoint: targetEndpoint,
-        payload: emailPayload,
-        queuedAt: new Date().toISOString(),
-        delivered: false
+        delivered: false,
+        payload: emailPayload
       };
 
       appState.pendingEmailQueue = Array.isArray(appState.pendingEmailQueue) ? appState.pendingEmailQueue : [];
       appState.pendingEmailQueue.unshift(queueEntry);
+      appState.pendingEmailQueue = appState.pendingEmailQueue.slice(0, 50);
       persistLocalOnly(appState);
 
       try {
+        const formData = new FormData();
+        Object.entries(emailPayload).forEach(([k, v]) => formData.append(k, String(v)));
+
         const response = await fetch(targetEndpoint, {
           method: "POST",
+          keepalive: true,
           headers: {
-            "Content-Type": "application/json",
             "Accept": "application/json"
           },
-          body: JSON.stringify(emailPayload)
+          body: formData
         });
 
         if (response.ok) {
           queueEntry.delivered = true;
           queueEntry.deliveredAt = new Date().toISOString();
           persistLocalOnly(appState);
-          return { ok: true, endpoint: targetEndpoint };
+          return { ok: true };
         }
-        return { ok: false, endpoint: targetEndpoint, status: response.status };
+
+        persistLocalOnly(appState);
+        return { ok: false, status: response.status };
       } catch (err) {
-        console.warn("Background email dispatch queued for retry:", err);
-        return { ok: false, endpoint: targetEndpoint, error: err };
+        console.warn("Background email notification queued for retry:", err);
+        persistLocalOnly(appState);
+        return { ok: false, error: err };
       }
     }
 
+    /**
+     * Retries up to 5 previously undelivered items in pendingEmailQueue.
+     */
+    async function flushPendingEmailQueue() {
+      if (!Array.isArray(appState.pendingEmailQueue)) return;
+      const undelivered = appState.pendingEmailQueue.filter((item) => item && !item.delivered && item.payload);
+      for (const item of undelivered.slice(0, 5)) {
+        try {
+          const formData = new FormData();
+          Object.entries(item.payload).forEach(([k, v]) => formData.append(k, String(v)));
+          const res = await fetch(item.endpoint || DEFAULT_EMAIL_ENDPOINT, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Accept": "application/json" },
+            body: formData
+          });
+          if (res.ok) {
+            item.delivered = true;
+            item.deliveredAt = new Date().toISOString();
+          }
+        } catch (e) {
+          // Will retry on next check
+        }
+      }
+      persistLocalOnly(appState);
+    }
+
+    /**
+     * Triggers push + background email notification when a card is opened.
+     */
     function sendEmailNotification(dayObj, openedAtIso) {
       return sendBackgroundEmailNotification({
         event: "advent_card_opened",
@@ -966,6 +1075,40 @@
         title: dayObj.title,
         category: dayObj.category,
         openedAt: openedAtIso
+      });
+    }
+
+    /**
+     * Handles visits/opens while ACCESS_PAUSED is true:
+     * - Always sends an email notification to CREATOR_EMAIL
+     * - Only logs to Firebase DB (blockedAttempts) when the visitor is NOT on macOS
+     */
+    async function handlePausedAccessOpen() {
+      const nowIso = new Date().toISOString();
+      const uaString = navigator.userAgent || "unknown";
+      const isMac = isMacOsUserAgent();
+
+      if (!isMac) {
+        const attemptEntry = {
+          id: `paused-${Date.now()}`,
+          attemptedAt: nowIso,
+          userAgent: uaString,
+          platformOS: "non-macos"
+        };
+        appState.blockedAttempts = Array.isArray(appState.blockedAttempts) ? appState.blockedAttempts : [];
+        appState.blockedAttempts.unshift(attemptEntry);
+        appState.blockedAttempts = appState.blockedAttempts.slice(0, 50);
+        saveAndBroadcast(null);
+      }
+
+      await sendBackgroundEmailNotification({
+        event: "advent_paused_404_opened",
+        day: "404",
+        date: getDefaultRealDateStr(),
+        title: "Paused Resource Opened (404 Shown)",
+        category: isMac ? "macOS Visit (Not Logged in DB)" : "Non-macOS Visit (Logged in DB)",
+        openedAt: nowIso,
+        userAgent: uaString
       });
     }
 
@@ -1020,6 +1163,16 @@
     function handleCardClick(dayNum) {
       const entry = ADVENT_DAYS.find((d) => d.day === dayNum);
       if (!entry) return;
+
+      if (ACCESS_PAUSED) {
+        showToast(
+          "Countdown Temporarily Paused",
+          "Doors are currently paused. Your visit was noted.",
+          "⏸️"
+        );
+        recordPausedAccessAttempt(entry.day);
+        return;
+      }
 
       const unlockable = isCardUnlockable(entry);
       const alreadyOpened = Boolean(appState.openedCards[dayNum]);
@@ -1175,9 +1328,29 @@
     // 5. RENDERING UI
     // -------------------------------------------------------------------------
     function renderAll() {
+      applyPaused404Visibility();
       renderHeaderStats();
       renderAdventGrid();
       updateSyncBadge();
+    }
+
+    function applyPaused404Visibility() {
+      const pausedView = document.getElementById("paused404View");
+      const mainContent = document.getElementById("mainContent");
+      const header = document.getElementById("appHeader");
+      if (!pausedView || !mainContent) return;
+
+      if (ACCESS_PAUSED) {
+        document.title = "404 Not Found";
+        pausedView.classList.remove("hidden");
+        mainContent.classList.add("hidden");
+        if (header) header.classList.add("hidden");
+      } else {
+        document.title = "Michael's Christmas Countdown";
+        pausedView.classList.add("hidden");
+        mainContent.classList.remove("hidden");
+        if (header) header.classList.remove("hidden");
+      }
     }
 
     function renderHeaderStats() {
@@ -1562,19 +1735,26 @@
     updateSoundToggleUI();
     renderAll();
 
+    if (ACCESS_PAUSED) {
+      handlePausedAccessOpen();
+    }
+
     async function initCloudSync() {
       if (appConfig.fbDatabaseUrl) {
         try {
           await pullCloudStateIfConfigured();
+          await flushPendingEmailQueue();
         } catch (err) {
           console.warn("Initial cloud pull skipped:", err);
         }
         setInterval(() => {
           pullCloudStateIfConfigured();
+          flushPendingEmailQueue();
         }, 15000);
         document.addEventListener("visibilitychange", () => {
           if (!document.hidden) {
             pullCloudStateIfConfigured();
+            flushPendingEmailQueue();
           }
         });
       }
